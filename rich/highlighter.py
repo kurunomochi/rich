@@ -61,7 +61,7 @@ class NullHighlighter(Highlighter):
 class RegexHighlighter(Highlighter):
     """Applies highlighting from a list of regular expressions."""
 
-    highlights: ClassVar[Sequence[str]] = []
+    highlights: ClassVar[Sequence[str | re.Pattern[str]]] = []
     base_style: ClassVar[str] = ""
 
     def highlight(self, text: Text) -> None:

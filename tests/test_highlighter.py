@@ -1,6 +1,7 @@
 """Tests for the highlighter classes."""
 
 import json
+import re
 
 import pytest
 
@@ -8,9 +9,21 @@ from rich.highlighter import (
     ISO8601Highlighter,
     JSONHighlighter,
     NullHighlighter,
+    RegexHighlighter,
     ReprHighlighter,
 )
 from rich.text import Span, Text
+
+
+def test_custom_highlighter_with_compiled_pattern() -> None:
+    class CustomHighlighter(RegexHighlighter):
+        base_style = "example."
+        highlights = [re.compile(r"(?P<word>hello)", re.IGNORECASE), r"(?P<end>!)"]
+
+    assert CustomHighlighter()("HELLO!").spans == [
+        Span(0, 5, "example.word"),
+        Span(5, 6, "example.end"),
+    ]
 
 
 def test_wrong_type():
